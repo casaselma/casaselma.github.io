@@ -22,6 +22,7 @@
 --gold:light-dark(#9c7430,#d6ad5f);--line:light-dark(#e6dccd,#3a342c);--card:light-dark(#ffffff,#201e1c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
@@ -164,9 +165,9 @@ body.hasbar footer{padding-bottom:110px}
 <section class="hero" id="topo">
  <div class="txt">
   <h1>Perfume para a sua casa, feito com carinho</h1>
-  <p>Difusores de varetas em vidro lapidado e borrifadores nas fragrâncias da Casa Selma. Escolha a fragrância e o formato e pague na hora com Pix.</p>
+  <p>Difusores de varetas em vidro lapidado e borrifadores nas fragrâncias da Casa Selma. Escolha a fragrância e o formato e pague com Pix ou cartão.</p>
   <div class="ctas"><a class="btn" href="#fragrancias">Ver fragrâncias</a><a class="btn ghost" href="#vitrine">Quero uma vitrine</a></div>
-  <div class="facts"><div><b id="nFrag">3</b>fragrâncias</div><div><b>2</b>formatos</div><div><b>Pix</b>pagamento na hora</div></div>
+  <div class="facts"><div><b id="nFrag">3</b>fragrâncias</div><div><b>2</b>formatos</div><div><b>Pix ou cartão</b>pagamento na hora</div></div>
  </div>
  <figure><img src="img/hero.jpg" alt="Difusores Casa Selma em vidro lapidado com tampa dourada e borrifadores sobre um aparador de mármore"></figure>
 </section>
@@ -188,7 +189,7 @@ body.hasbar footer{padding-bottom:110px}
   <h2>Como comprar</h2>
   <div class="steps">
    <div><b>Escolha</b><p>Abra a fragrância, escolha difusor ou borrifador e a quantidade.</p></div>
-   <div><b>Pague com Pix</b><p>Na sacola, o valor exato já vem no QR code. Escaneie no app do banco ou use o copia e cola.</p></div>
+   <div><b>Pague com Pix ou cartão</b><p>No Pix, o valor exato já vem no QR code. No cartão de crédito, você paga na página segura da InfinitePay.</p></div>
    <div><b>Envie o pedido</b><p>Mande o pedido e o comprovante pelo WhatsApp. Combinamos a retirada ou a entrega.</p></div>
   </div>
  </div>
@@ -237,7 +238,8 @@ const CONFIG={
  pixChave:'66010543720',            // chave Pix lida do QR da vitrine (CPF)
  pixNome:'PAULO ROBERTO FERNANDES M',// nome do recebedor (até 25 letras, sem acento)
  pixCidade:'RIO DE JANEIRO',         // até 15 letras
-whatsapp:'5521967516365',                      // só números com DDI+DDD, ex.: 5521999998888
+whatsapp:'5521967516365',
+ infiniteTag:'selma-ferreira-04x',     // InfiniteTag da InfinitePay (sem o $) para cartão                      // só números com DDI+DDD, ex.: 5521999998888
 };
 const FORMATOS=[
  {id:'dif',pre:'frag',curto:'Difusor de varetas',grupo:'Difusores',nome:'Difusor de varetas 250 ml',desc:'Vidro lapidado, tampa dourada e varetas. Dura de 45 a 60 dias.',preco:59.9},
@@ -346,11 +348,13 @@ function renderCart(){
   <div class="seg">${[['retirar','Retirar'],['entrega','Entrega']].map(([v,t])=>`<label class="opt"><span>${t}</span><input type="radio" name="ent" value="${v}" ${cli.ent===v?'checked':''}></label>`).join('')}</div>
   <label class="f" id="endW" ${cli.ent==='entrega'?'':'hidden'}>Endereço de entrega<textarea id="ce" rows="2">${esc(cli.end)}</textarea></label>
   <div class="tot"><span>Total</span><span>${brl(total())}</span></div>
-  <div style="display:flex;gap:10px"><button type="button" class="btn ghost" id="back">Voltar</button><button class="btn" style="flex:1">Pagar com Pix</button></div></form>`;
+  <p style="margin:4px 0 0;font-weight:500">Como quer pagar?</p>
+  <div style="display:grid;gap:10px"><button class="btn gold" name="pg" value="pix">Pagar com Pix</button><button class="btn" name="pg" value="cartao">Pagar com cartão de crédito</button><button type="button" class="btn ghost" id="back">Voltar</button></div>
+  <p id="cardMsg" class="mute" style="margin:0;font-size:14px" role="status"></p></form>`;
   B.onclick=e=>{if(e.target.id==='back'){step='lista';renderCart()}};
   B.onchange=e=>{if(e.target.name==='ent')$('#endW').hidden=e.target.value!=='entrega'};
-  $('#fd').onsubmit=e=>{e.preventDefault();cli={nome:$('#cn').value.trim(),tel:$('#ct').value.trim(),ent:$('[name=ent]:checked').value,end:$('#ce').value.trim()};
-   if(cli.ent==='entrega'&&!cli.end){$('#ce').focus();return}store.set('cs-cli',cli);step='pix';renderCart()};
+  $('#fd').onsubmit=e=>{e.preventDefault();const pg=e.submitter?.value||'pix';cli={nome:$('#cn').value.trim(),tel:$('#ct').value.trim(),ent:$('[name=ent]:checked').value,end:$('#ce').value.trim()};
+   if(cli.ent==='entrega'&&!cli.end){$('#ce').focus();return}store.set('cs-cli',cli);if(pg==='cartao')return cartao(e.submitter);step='pix';renderCart()};
  }else{
   const tot=total(),code=pix(tot);
   const ped=`Olá! Pedido Casa Selma:\n${cart.map(l=>`• ${l.q}x ${(x=>x.insp?x.n+' insp. '+x.insp:x.n)(FRAG.find(f=>f.id===l.f))} (${FORMATOS.find(o=>o.id===l.o).nome})`).join('\n')}\nTotal: ${brl(tot)}\nNome: ${cli.nome}\nWhatsApp: ${cli.tel}\n${cli.ent==='entrega'?'Entrega: '+cli.end:'Vou retirar'}\nPaguei pelo Pix, segue o comprovante.`;
@@ -386,6 +390,41 @@ const vitMsg='Olá! Tenho um comércio e quero uma vitrine da Casa Selma em como
 if(CONFIG.whatsapp){$('#vitBtn').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(vitMsg)}`;$('#vitBtn').target='_blank';$('#footWa').textContent='WhatsApp (21) 96751-6365'}
 else $('#vitBtn').onclick=e=>{e.preventDefault();toast('WhatsApp da loja ainda não configurado')};
 $('#yr').textContent=new Date().getFullYear();
+
+// Cartão: checkout da InfinitePay
+const pedidoTxt=(c,cl,tot,pag)=>`Olá! Pedido Casa Selma:\n${c.map(l=>`• ${l.q}x ${(x=>x.insp?x.n+' insp. '+x.insp:x.n)(FRAG.find(f=>f.id===l.f))} (${FORMATOS.find(o=>o.id===l.o).nome})`).join('\n')}\nTotal: ${brl(tot)}\nNome: ${cl.nome}\nWhatsApp: ${cl.tel}\n${cl.ent==='entrega'?'Entrega: '+cl.end:'Vou retirar'}\n${pag}`;
+async function cartao(btn){
+ const msg=$('#cardMsg'),old=btn.textContent;btn.disabled=true;btn.textContent='Abrindo pagamento…';msg.textContent='';
+ const nsu='CS'+Date.now().toString(36).toUpperCase();
+ const back=location.href.split(/[?#]/)[0];
+ const body={handle:CONFIG.infiniteTag,order_nsu:nsu,redirect_url:back+'?pedido='+nsu,
+  items:cart.map(l=>{const x=FRAG.find(f=>f.id===l.f),o=FORMATOS.find(o=>o.id===l.o);return{quantity:l.q,price:Math.round(o.preco*100),description:`${o.curto} ${x.n}${x.insp?' (insp. '+x.insp+')':''}`}})};
+ try{
+  const r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||!d.url)throw new Error(d.message||'erro');
+  store.set('cs-pend',{nsu,cart,cli,tot:total()});
+  location.href=d.url;
+ }catch(e){btn.disabled=false;btn.textContent=old;
+  msg.textContent='O pagamento com cartão não abriu agora. Você pode pagar com Pix ou falar com a gente no WhatsApp.'}
+}
+// Volta do pagamento com cartão
+{const p=new URLSearchParams(location.search),nsu=p.get('pedido')||p.get('order_nsu'),pend=store.get('cs-pend',null);
+ if(nsu&&pend&&pend.nsu===nsu){
+  const rec=p.get('receipt_url')||'';
+  const txt=pedidoTxt(pend.cart,pend.cli,pend.tot,`Paguei com cartão (pedido ${nsu}).${rec?'\nComprovante: '+rec:''}`);
+  cart=[];save();store.set('cs-pend',null);history.replaceState(null,'',location.pathname);
+  $('#cTitle').textContent='Obrigado pela compra!';
+  $('#cBody').innerHTML=`<div class="added" id="paySt">Conferindo o pagamento…</div><p style="margin:0">Pedido <b>${esc(nsu)}</b> · ${brl(pend.tot)}. Agora é só avisar a Selma para combinar a ${pend.cli.ent==='entrega'?'entrega':'retirada'}:</p>
+   <a class="btn gold" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}">Enviar pedido no WhatsApp</a>${rec?`<a class="btn ghost" target="_blank" rel="noopener" href="${esc(rec)}">Ver comprovante</a>`:''}`;
+  $('#cBody').onclick=null;open('#cart');
+  const tn=p.get('transaction_nsu'),sl=p.get('slug');
+  const st=t=>{$('#paySt').textContent=t};
+  if(tn&&sl)fetch('https://api.checkout.infinitepay.io/payment_check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:CONFIG.infiniteTag,order_nsu:nsu,transaction_nsu:tn,slug:sl})})
+   .then(r=>r.json()).then(d=>st(d.paid?'✓ Pagamento com cartão aprovado':'Pagamento ainda em confirmação. Mande o pedido no WhatsApp que a Selma confere.'))
+   .catch(()=>st('Pagamento enviado. Mande o pedido no WhatsApp que a Selma confere.'));
+  else st('Pagamento enviado. Mande o pedido no WhatsApp que a Selma confere.');
+ }}
 }
 </script>
 </body>
