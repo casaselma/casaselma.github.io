@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Selma loja</title>
+<meta name="claude:search" content="Loja online de perfume para ambientes: difusores de varetas e borrifadores. O visitante navega pelas fragrâncias, vê notas, intensidade e ambientes indicados, monta o carrinho e paga com Pix por QR code ou copia e cola. Visual branco, kraft e dourado, como uma vitrine de boutique.">
+<meta name="description" content="Casa Selma: perfume para ambientes. Difusores de varetas e borrifadores artesanais. Escolha sua fragrância e pague com Pix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#161514);--ink:light-dark(#22201d,#f1ece4);--mute:light-dark(#6b645b,#b3aa9d);
+--kraft:light-dark(#dcc49f,#3a3126);--kraft2:light-dark(#efe3cf,#262019);--dark:#1b1a19;
+--gold:light-dark(#9c7430,#d6ad5f);--line:light-dark(#e6dccd,#3a342c);--card:light-dark(#ffffff,#201e1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:22px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding-block:clamp(36px,6vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:500;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.mute{color:var(--mute)}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:40px;height:40px;color:var(--gold)}
+.logo b{font-family:Marcellus,serif;font-weight:400;font-size:22px;letter-spacing:.12em;display:block;line-height:1}
+.logo small{font-size:12px;color:var(--mute);letter-spacing:.08em}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--gold)}
+#cartBtn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font-weight:500}
+#cartBtn span{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;border-radius:12px;background:var(--gold);color:#fff;font-size:13px}
+@media(max-width:760px){nav{display:none}#cartBtn{margin-left:auto}}
+/* hero */
+.hero{background:var(--dark);color:#f4eee5;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.hero .txt{padding:clamp(32px,6vw,80px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hero p{font-size:18px;color:#d9cfc1;max-width:34em;margin:0}
+.hero .btn{background:#f4eee5;color:#1b1a19;border-color:#f4eee5}
+.hero .btn.ghost{background:transparent;color:#f4eee5}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero figure{margin:0;position:relative;min-height:380px}
+.hero figure img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.facts{display:flex;gap:28px;flex-wrap:wrap;padding-top:8px;border-top:1px solid #3b3833}
+.facts div{font-size:14px;color:#bfb4a5}.facts b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;color:#e6c37e}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero figure{min-height:260px;order:-1}}
+/* catalog */
+.cat{background:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.head p{margin:8px 0 0;max-width:40em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;max-width:960px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+.card .art{aspect-ratio:1;display:grid;place-items:center;position:relative;overflow:hidden}.art>img{width:100%;height:100%;object-fit:cover}
+.card .art svg{height:150px}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fam{font-size:13px;font-weight:600;color:var(--gold)}
+.notes{font-size:14px;color:var(--mute);margin:0}
+.meter{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}
+.meter i{width:18px;height:6px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--gold)}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px;gap:8px}
+.price{font-family:Marcellus,serif;font-size:20px}
+.card button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500}
+.sample{font-size:13px;color:var(--mute);margin-top:18px}
+/* how */
+.how{background:var(--kraft);color:#2a2219}
+:root[data-theme=dark] .how{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .how{color:var(--ink)}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:28px}
+.steps div{border-top:2px solid currentColor;padding-top:14px}
+.steps b{font-family:Marcellus,serif;font-weight:400;font-size:22px;display:block;margin-bottom:6px}
+.steps p{margin:0}
+/* vitrine */
+.vit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.vit img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.vit ul{padding-left:20px;margin:16px 0 24px}
+@media(max-width:820px){.vit{grid-template-columns:1fr}}
+footer{background:var(--dark);color:#cfc5b7;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer .logo b{color:#f4eee5}
+/* drawers */
+.shade{position:fixed;inset:0;background:rgba(15,13,11,.55);z-index:40;display:none}
+.shade.open{display:block}
+.panel{position:fixed;z-index:50;background:var(--bg);color:var(--ink);display:none;flex-direction:column;overflow:auto}
+.panel.open{display:flex}
+#detail{inset:auto 0 0 0;max-height:92vh;border-radius:22px 22px 0 0;margin:0 auto;max-width:760px}
+@media(min-width:800px){#detail{inset:50% auto auto 50%;transform:translate(-50%,-50%);border-radius:22px;width:760px;max-height:88vh}}
+#cart{top:0;right:0;bottom:0;width:min(440px,100%)}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;line-height:1}
+.pb{padding:20px;display:flex;flex-direction:column;gap:16px}
+.dgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}.dgrid .art{max-height:300px}}
+.dgrid .art{border-radius:16px;display:grid;place-items:center;overflow:hidden;aspect-ratio:1}
+.pyr{display:grid;gap:6px;font-size:15px}
+.pyr div{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.pyr span{color:var(--mute)}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;min-height:56px}
+.opt:has(input:checked){border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.opt input{accent-color:var(--gold);width:18px;height:18px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:20px}
+.qty output{min-width:28px;text-align:center}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line small{color:var(--mute)}
+.line .rm{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;min-height:32px;justify-self:start}
+.tot{display:flex;justify-content:space-between;font-family:Marcellus,serif;font-size:24px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.f input,label.f textarea,label.f select{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pix{display:grid;justify-items:center;gap:12px;text-align:center;padding:18px;border:1px solid var(--line);border-radius:18px}
+#qr{background:#fff;padding:12px;border-radius:12px;width:228px;height:228px;display:grid;place-items:center}
+#qr img,#qr svg{width:204px;height:204px}
+#code{width:100%;font-size:13px;word-break:break-all;background:var(--kraft2);border-radius:10px;padding:10px;text-align:left;max-height:90px;overflow:auto}
+.empty{text-align:center;padding:40px 10px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:60;display:none}
+.toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#topo" aria-label="Casa Selma, início">
+   <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M24 10c-5 6-5 14 0 22 5-8 5-16 0-22Z"/><path d="M24 32c-7-1-12-7-12-15 6 1 10 5 12 9"/><path d="M24 32c7-1 12-7 12-15-6 1-10 5-12 9"/><path d="M24 32c-6 2-12 1-16-4 4-2 9-1 12 1"/><path d="M24 32c6 2 12 1 16-4-4-2-9-1-12 1"/><path d="M14 38h20"/></svg>
+   <span><b>CASA SELMA</b><small>Perfume para ambientes</small></span>
+  </a>
+  <nav><a href="#fragrancias">Fragrâncias</a><a href="#como">Como comprar</a><a href="#vitrine">Vitrine no seu negócio</a></nav>
+  <button id="cartBtn" aria-label="Abrir sacola">Sacola<span id="count">0</span></button>
+ </div>
+</header>
+
+<section class="hero" id="topo">
+ <div class="txt">
+  <h1>Perfume para a sua casa, feito com carinho</h1>
+  <p>Difusores de varetas em vidro lapidado e borrifadores nas fragrâncias da Casa Selma. Escolha a fragrância e o formato e pague na hora com Pix.</p>
+  <div class="ctas"><a class="btn" href="#fragrancias">Ver fragrâncias</a><a class="btn ghost" href="#vitrine">Quero uma vitrine</a></div>
+  <div class="facts"><div><b id="nFrag">3</b>fragrâncias</div><div><b>2</b>formatos</div><div><b>Pix</b>pagamento na hora</div></div>
+ </div>
+ <figure><img src="img/hero.jpg" alt="Difusores Casa Selma em vidro lapidado com tampa dourada e borrifadores sobre um aparador de mármore"></figure>
+</section>
+
+<section class="band cat" id="fragrancias">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Fragrâncias</h2><p class="mute">Cada fragrância vem em difusor de varetas ou borrifador. Toque para ver as notas e onde ela fica melhor.</p></div>
+   <input id="q" type="search" placeholder="Buscar: Osklen, borrifador, sala…" aria-label="Buscar fragrância">
+  </div>
+  <div class="chips" id="fams" role="group" aria-label="Filtrar por tipo"></div>
+  <div class="grid" id="grid" style="margin-top:22px"></div>
+  <p class="sample">Notas olfativas aproximadas e preços de exemplo, a confirmar com a Casa Selma. Brisa e Noir são inspirações e não têm ligação com as marcas citadas.</p>
+ </div>
+</section>
+
+<section class="band how" id="como">
+ <div class="wrap">
+  <h2>Como comprar</h2>
+  <div class="steps">
+   <div><b>Escolha</b><p>Abra a fragrância, escolha difusor ou borrifador e a quantidade.</p></div>
+   <div><b>Pague com Pix</b><p>Na sacola, o valor exato já vem no QR code. Escaneie no app do banco ou use o copia e cola.</p></div>
+   <div><b>Envie o pedido</b><p>Mande o pedido e o comprovante pelo WhatsApp. Combinamos a retirada ou a entrega.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="vitrine">
+ <div class="wrap vit">
+  <img src="img/comodato.jpg" alt="Caixa da Casa Selma com difusores e sprays no balcão de um comércio">
+  <div>
+   <h2>Uma vitrine Casa Selma no seu negócio</h2>
+   <p>Deixamos uma caixa com difusores e sprays no seu balcão, em comodato. Seu cliente escolhe e paga sozinho pelo Pix da etiqueta; nós repomos o que sair.</p>
+   <ul><li>Sem custo para montar</li><li>Perfuma a sua recepção enquanto vende</li><li>Reposição combinada com você</li></ul>
+   <a class="btn gold" id="vitBtn" href="#">Quero uma vitrine</a>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <a class="logo" href="#topo"><span><b>CASA SELMA</b><small style="color:#bfb4a5">Perfume para ambientes</small></span></a>
+  <div>Rio de Janeiro, RJ<br><span id="footWa"></span></div>
+  <div>Pagamento por Pix<br>© <span id="yr"></span> Casa Selma</div>
+ </div>
+</footer>
+
+<div class="shade" id="shade"></div>
+
+<div class="panel" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+ <div class="ph"><h3 id="dTitle">Fragrância</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="pb" id="dBody"></div>
+</div>
+
+<div class="panel" id="cart" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="ph"><h3 id="cTitle">Sua sacola</h3><button class="x" data-close aria-label="Fechar">×</button></div>
+ <div class="pb" id="cBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+// ====== CONFIGURAÇÃO DA LOJA: troque aqui ======
+const CONFIG={
+ pixChave:'66010543720',            // chave Pix lida do QR da vitrine (CPF)
+ pixNome:'PAULO ROBERTO FERNANDES M',// nome do recebedor (até 25 letras, sem acento)
+ pixCidade:'RIO DE JANEIRO',         // até 15 letras
+whatsapp:'5521967516365',                      // só números com DDI+DDD, ex.: 5521999998888
+};
+const FORMATOS=[
+ {id:'dif',pre:'frag',curto:'Difusor de varetas',grupo:'Difusores',nome:'Difusor de varetas 250 ml',desc:'Vidro lapidado, tampa dourada e varetas. Dura de 45 a 60 dias.',preco:59.9},
+ {id:'spr',pre:'spr',curto:'Borrifador',grupo:'Borrifadores',nome:'Borrifador (home spray) 200 ml',desc:'Borrife no ar, em cortinas, sofás, tapetes e roupa de cama.',preco:39.9},
+];
+const FRAG=[
+ {k:'casa-limpa',n:'Casa Limpa',f:'Limpo',int:3,topo:'notas cítricas, aldeídos',cor:'flor de algodão, lírio',fundo:'almíscar branco',amb:'sala, quarto, lavanderia, recepção',c:'#f1ece2'},
+ {k:'brisa',n:'Brisa',insp:'Osklen',f:'Fresco',int:3,topo:'bergamota, hortelã',cor:'notas marinhas, folhas verdes',fundo:'madeira clara, almíscar',amb:'sala, escritório, loja, recepção',c:'#bfe0dc'},
+ {k:'noir',n:'Noir',insp:'Armani',f:'Amadeirado',int:4,topo:'bergamota, pimenta rosa',cor:'lavanda, especiarias',fundo:'cedro, âmbar',amb:'sala, escritório, closet',c:'#d8bc9a'},
+].map((x,i)=>({...x,id:'f'+i}));
+// ================================================
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const minPreco=Math.min(...FORMATOS.map(f=>f.preco));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('cs-cart',[]).filter(l=>FRAG.some(f=>f.id===l.f)&&FORMATOS.some(o=>o.id===l.o));
+let fam='Todas',q='';
+
+const bottle=(c,big)=>`<svg viewBox="0 0 120 160" aria-hidden="true">
+ <ellipse cx="60" cy="150" rx="40" ry="6" fill="#000" opacity=".12"/>
+ <line x1="58" y1="44" x2="38" y2="2" stroke="#c9a77a" stroke-width="3"/><line x1="62" y1="44" x2="72" y2="0" stroke="#c9a77a" stroke-width="3"/><line x1="60" y1="44" x2="86" y2="6" stroke="#c9a77a" stroke-width="3"/>
+ <path d="M28 66q0-10 10-12h44q10 2 10 12v72q0 10-10 10H38q-10 0-10-10Z" fill="#fff" fill-opacity=".55" stroke="#bfb5a6"/>
+ <path d="M31 90h58v46q0 9-9 9H40q-9 0-9-9Z" fill="${c}" opacity=".9"/>
+ <path d="M31 90h58" stroke="#fff" opacity=".7"/>
+ <g stroke="#fff" stroke-opacity=".6" fill="none"><path d="M36 70l12 12 12-12 12 12 12-12M36 94l12 12 12-12 12 12 12-12M36 118l12 12 12-12 12 12 12-12"/></g>
+ <rect x="44" y="38" width="32" height="18" rx="3" fill="#c79b3e"/><rect x="44" y="38" width="10" height="18" rx="3" fill="#e5c27a"/>
+ <path d="M76 52q14 8 10 30" stroke="#c79b3e" fill="none"/><circle cx="86" cy="86" r="5" fill="#f4f0e8" stroke="#d8cfbf"/>
+</svg>`;
+const pic=(x,o=FORMATOS[0])=>`<img src="img/${o.pre}-${x.k}.jpg" alt="${esc(o.curto)} ${esc(x.n)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.f))" data-f='${bottle(x.c).replace(/'/g,'&#39;')}'>`;
+const meter=n=>`<span class="meter" title="Intensidade ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span>&nbsp;${['','bem suave','suave','média','marcante','intensa'][n]}</span></span>`;
+
+// filters
+const fams=['Todos',...FORMATOS.map(o=>o.grupo)];fam='Todos';
+$('#fams').innerHTML=fams.map(f=>`<button data-fam="${esc(f)}" aria-pressed="${f===fam}">${esc(f)}</button>`).join('');
+$('#nFrag').textContent=FRAG.length;
+$('#fams').onclick=e=>{const b=e.target.closest('[data-fam]');if(!b)return;fam=b.dataset.fam;document.querySelectorAll('#fams button').forEach(x=>x.setAttribute('aria-pressed',x===b));grid()};
+$('#q').oninput=e=>{q=e.target.value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');grid()};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'');
+function grid(){
+ const list=FORMATOS.filter(o=>fam==='Todos'||o.grupo===fam).flatMap(o=>FRAG.map(x=>({...x,o}))).filter(x=>(!q||plain([x.n,x.insp||'',x.o.curto,x.o.grupo,'spray',x.f,x.topo,x.cor,x.fundo,x.amb,['','bem suave','suave','media','marcante','intensa'][x.int]].join(' ')).includes(q)));
+ $('#grid').innerHTML=list.length?list.map(x=>`<article class="card">
+  <div class="art" style="background:linear-gradient(160deg,${x.c},color-mix(in srgb,${x.c} 55%,#fff))">${pic(x,x.o)}</div>
+  <div class="body"><span class="fam">${esc(x.o.curto)} · ${esc(x.f)}</span><h3>${esc(x.n)}</h3>${x.insp?`<span class="mute" style="font-size:14px;margin-top:-6px">Inspiração ${esc(x.insp)}</span>`:''}
+  <p class="notes">${esc(x.topo)} · ${esc(x.cor)} · ${esc(x.fundo)}</p>${meter(x.int)}
+  <p class="notes">Ideal para ${esc(x.amb)}</p>
+  <div class="row"><span class="price">${brl(x.o.preco)}</span><button data-open="${x.id}" data-fmt="${x.o.id}">Escolher</button></div></div></article>`).join('')
+  :`<p class="empty">Nenhuma fragrância com “${esc(q)}”. Tente outra palavra.</p>`;
+}
+grid();
+$('#grid').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openDetail(b.dataset.open,b.dataset.fmt)};
+
+// panels
+let lastFocus;
+function open(id){lastFocus=document.activeElement;$('#shade').classList.add('open');$(id).classList.add('open');$(id).querySelector('.x').focus()}
+function closeAll(){document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'));$('#shade').classList.remove('open');lastFocus?.focus?.()}
+$('#shade').onclick=closeAll;
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeAll()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+function openDetail(id,fmt='dif'){
+ const x=FRAG.find(f=>f.id===id);let qn=1;
+ $('#dTitle').textContent=x.insp?`${x.n} (inspiração ${x.insp})`:x.n;
+ $('#dBody').innerHTML=`<div class="dgrid"><div class="art" id="dArt" style="background:linear-gradient(160deg,${x.c},color-mix(in srgb,${x.c} 50%,#fff))">${pic(x,FORMATOS.find(o=>o.id===fmt))}</div>
+ <div style="display:grid;gap:12px;align-content:start"><span class="fam">${esc(x.f)}</span>${meter(x.int)}
+ <div class="pyr"><div><span>Saída</span>${esc(x.topo)}</div><div><span>Coração</span>${esc(x.cor)}</div><div><span>Fundo</span>${esc(x.fundo)}</div><div><span>Ambientes</span>${esc(x.amb)}</div></div></div></div>
+ <div class="opts">${FORMATOS.map((o,i)=>`<label class="opt"><span><b>${esc(o.nome)}</b><br><small class="mute">${esc(o.desc)}</small></span><span style="display:flex;gap:10px;align-items:center"><b>${brl(o.preco)}</b><input type="radio" name="fmt" value="${o.id}" ${o.id===fmt?'checked':''}></span></label>`).join('')}</div>
+ <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div class="qty"><button id="dm" aria-label="Menos">−</button><output id="dq">1</output><button id="dp" aria-label="Mais">+</button></div>
+ <button class="btn" id="dAdd" style="flex:1">Colocar na sacola</button></div>`;
+ const upd=()=>{$('#dq').textContent=qn;const o=FORMATOS.find(o=>o.id===$('[name=fmt]:checked').value);$('#dAdd').textContent=`Colocar na sacola · ${brl(o.preco*qn)}`};
+ $('#dm').onclick=()=>{qn=Math.max(1,qn-1);upd()};$('#dp').onclick=()=>{qn=Math.min(20,qn+1);upd()};
+ let cur=fmt;$('#dBody').onchange=()=>{const o=FORMATOS.find(o=>o.id===$('[name=fmt]:checked').value);if(o.id!==cur){cur=o.id;$('#dArt').innerHTML=pic(x,o)}upd()};upd();
+ $('#dAdd').onclick=()=>{const o=$('[name=fmt]:checked').value;const l=cart.find(l=>l.f===id&&l.o===o);l?l.q+=qn:cart.push({f:id,o,q:qn});save();closeAll();toast(`${x.n} na sacola`);};
+ open('#detail');
+}
+
+// cart
+let step='lista',cli=store.get('cs-cli',{nome:'',tel:'',ent:'retirar',end:''});
+const total=()=>cart.reduce((s,l)=>s+FORMATOS.find(o=>o.id===l.o).preco*l.q,0);
+function save(){store.set('cs-cart',cart);$('#count').textContent=cart.reduce((s,l)=>s+l.q,0)}
+save();
+$('#cartBtn').onclick=()=>{step='lista';renderCart();open('#cart')};
+function renderCart(){
+ const B=$('#cBody');
+ if(!cart.length){B.innerHTML=`<div class="empty"><p>Sua sacola está vazia.</p><button class="btn" data-close>Ver fragrâncias</button></div>`;return}
+ const lines=cart.map((l,i)=>{const x=FRAG.find(f=>f.id===l.f),o=FORMATOS.find(o=>o.id===l.o);return `<div class="line"><b>${esc(x.n)}</b><b>${brl(o.preco*l.q)}</b><small>${esc(o.nome)}</small>
+  <span class="qty" style="grid-row:span 2;align-self:end"><button data-m="${i}" aria-label="Menos">−</button><output>${l.q}</output><button data-p="${i}" aria-label="Mais">+</button></span><button class="rm" data-r="${i}">Remover</button></div>`}).join('');
+ if(step==='lista'){
+  B.innerHTML=`<div>${lines}</div><div class="tot"><span>Total</span><span>${brl(total())}</span></div><button class="btn" id="go">Continuar</button>`;
+  B.onclick=e=>{const t=e.target;let i;
+   if((i=t.dataset.m)!==undefined){cart[i].q--;if(!cart[i].q)cart.splice(i,1)}
+   else if((i=t.dataset.p)!==undefined)cart[i].q++;
+   else if((i=t.dataset.r)!==undefined)cart.splice(i,1);
+   else if(t.id==='go'){step='dados'}else return;
+   save();renderCart()};
+ }else if(step==='dados'){
+  B.innerHTML=`<p class="mute" style="margin:0">Para a gente separar o seu pedido:</p>
+  <form id="fd" style="display:grid;gap:14px">
+  <label class="f">Seu nome<input id="cn" required autocomplete="name" value="${esc(cli.nome)}"></label>
+  <label class="f">WhatsApp<input id="ct" required inputmode="tel" autocomplete="tel" value="${esc(cli.tel)}" placeholder="(21) 9…"></label>
+  <div class="seg">${[['retirar','Retirar'],['entrega','Entrega']].map(([v,t])=>`<label class="opt"><span>${t}</span><input type="radio" name="ent" value="${v}" ${cli.ent===v?'checked':''}></label>`).join('')}</div>
+  <label class="f" id="endW" ${cli.ent==='entrega'?'':'hidden'}>Endereço de entrega<textarea id="ce" rows="2">${esc(cli.end)}</textarea></label>
+  <div class="tot"><span>Total</span><span>${brl(total())}</span></div>
+  <div style="display:flex;gap:10px"><button type="button" class="btn ghost" id="back">Voltar</button><button class="btn" style="flex:1">Pagar com Pix</button></div></form>`;
+  B.onclick=e=>{if(e.target.id==='back'){step='lista';renderCart()}};
+  B.onchange=e=>{if(e.target.name==='ent')$('#endW').hidden=e.target.value!=='entrega'};
+  $('#fd').onsubmit=e=>{e.preventDefault();cli={nome:$('#cn').value.trim(),tel:$('#ct').value.trim(),ent:$('[name=ent]:checked').value,end:$('#ce').value.trim()};
+   if(cli.ent==='entrega'&&!cli.end){$('#ce').focus();return}store.set('cs-cli',cli);step='pix';renderCart()};
+ }else{
+  const tot=total(),code=pix(tot);
+  const ped=`Olá! Pedido Casa Selma:\n${cart.map(l=>`• ${l.q}x ${(x=>x.insp?x.n+' insp. '+x.insp:x.n)(FRAG.find(f=>f.id===l.f))} (${FORMATOS.find(o=>o.id===l.o).nome})`).join('\n')}\nTotal: ${brl(tot)}\nNome: ${cli.nome}\nWhatsApp: ${cli.tel}\n${cli.ent==='entrega'?'Entrega: '+cli.end:'Vou retirar'}\nPaguei pelo Pix, segue o comprovante.`;
+  const wa=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(ped)}`:'';
+  B.innerHTML=`<div class="pix"><b class="serif" style="font-size:26px">${brl(tot)}</b><span class="mute">Escaneie no app do seu banco</span><div id="qr"></div>
+  <span class="mute" style="font-size:14px">Recebedor: ${esc(CONFIG.pixNome)}</span>
+  <div id="code">${esc(code)}</div><button class="btn ghost" id="cp" style="width:100%">Copiar código Pix</button></div>
+  <p style="margin:0">Depois de pagar, mande o pedido e o comprovante:</p>
+  ${wa?`<a class="btn gold" href="${esc(wa)}" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>`:`<button class="btn gold" id="cpPed">Copiar pedido para enviar</button>`}
+  <button class="btn ghost" id="back">Voltar</button><button class="rm" id="done" style="background:none;border:0;color:var(--mute);text-decoration:underline;min-height:44px">Já enviei, limpar sacola</button>`;
+  try{const qr=qrcode(0,'M');qr.addData(code);qr.make();$('#qr').innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){$('#qr').textContent='Use o código abaixo'}
+  B.onclick=e=>{const id=e.target.id;
+   if(id==='cp')copy(code,'Código Pix copiado');
+   if(id==='cpPed')copy(ped,'Pedido copiado');
+   if(id==='back'){step='dados';renderCart()}
+   if(id==='done'){cart=[];save();closeAll();toast('Obrigado pela compra!')}};
+ }
+}
+function copy(t,msg){navigator.clipboard?.writeText(t).then(()=>toast(msg),()=>toast('Selecione e copie o código'))}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+// Pix BR Code (padrão Banco Central) com o valor do pedido
+function pix(v){
+ const f=(id,val)=>id+String(val.length).padStart(2,'0')+val;
+ const clean=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase();
+ let p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',CONFIG.pixChave))+f('52','0000')+f('53','986')+f('54',v.toFixed(2))+f('58','BR')+f('59',clean(CONFIG.pixNome).slice(0,25))+f('60',clean(CONFIG.pixCidade).slice(0,15))+f('62',f('05','CASASELMA'))+'6304';
+ let c=0xFFFF;for(const ch of p){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=c&0x8000?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}
+ return p+c.toString(16).toUpperCase().padStart(4,'0');
+}
+
+// vitrine / rodapé
+const vitMsg='Olá! Tenho um comércio e quero uma vitrine da Casa Selma em comodato.';
+if(CONFIG.whatsapp){$('#vitBtn').href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(vitMsg)}`;$('#vitBtn').target='_blank';$('#footWa').textContent='WhatsApp (21) 96751-6365'}
+else $('#vitBtn').onclick=e=>{e.preventDefault();toast('WhatsApp da loja ainda não configurado')};
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
