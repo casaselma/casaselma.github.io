@@ -12,7 +12,7 @@ FRAG = [dict({k: campo(l, k) for k in ('k', 'n', 'f', 'topo', 'cor', 'fundo', 'a
         for l in re.findall(r"^ \{k:'.*$", S, re.M)]
 SLUG = {'casa-limpa': 'limpa', 'brisa': 'brisa', 'noir': 'noir'}
 TIPO = {
-  'spr': dict(s='spray', pre='spr', nome='Home Spray', uso=['Agite antes de usar.', 'Borrife no ar, em cortinas, sofás e roupa de cama, a uns 30 cm.', 'Em tecido delicado, teste antes em um cantinho.']),
+  'spr': dict(s='spray', pre='spr', nome='Home Spray', uso=['Agite antes de usar.', 'Borrife no ar, em cortinas e sofás, a uns 30 cm.', 'Em tecido delicado, teste antes em um cantinho.']),
   'dif': dict(s='difusor', pre='frag', nome='Difusor de Varetas', uso=['Coloque as varetas no frasco.', 'Vire as varetas a cada 3 ou 4 dias.', 'Mais varetas, perfume mais intenso.']),
 }
 CUIDADOS = 'Mantenha longe de crianças e animais. Não ingerir. Evite contato com olhos e pele; se acontecer, lave com água. Inflamável: longe do fogo. Não use em móveis envernizados.'
@@ -62,7 +62,7 @@ TXT = {
 DICA = {
  'spr': ('Um ritual de poucos segundos', [
    ('Antes de receber', 'Borrife no ar alguns minutos antes da visita. O perfume assenta e a casa recebe por você.'),
-   ('Nos tecidos', 'Cortinas, sofás e roupa de cama seguram bem o perfume. Agite, mantenha uns 30 cm de distância e, em tecido delicado, teste antes em um cantinho.'),
+   ('Nos tecidos', 'Cortinas e sofás seguram bem o perfume. Agite, mantenha uns 30 cm de distância e, em tecido delicado, teste antes em um cantinho.'),
    ('Na hora de dormir', 'Uma borrifada leve no quarto, um pouco antes de deitar, já marca o fim do dia.')]),
  'dif': ('Perfume o dia inteiro, sem fazer nada', [
    ('Onde deixar', 'Escolha um lugar por onde se passa: o aparador da entrada, a bancada, a mesa de canto. Evite sol direto e vento forte, que fazem o líquido evaporar mais rápido.'),
