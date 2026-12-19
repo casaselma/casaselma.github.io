@@ -270,7 +270,7 @@ const bottle=(c,big)=>`<svg viewBox="0 0 120 160" aria-hidden="true">
  <rect x="44" y="38" width="32" height="18" rx="3" fill="#c79b3e"/><rect x="44" y="38" width="10" height="18" rx="3" fill="#e5c27a"/>
  <path d="M76 52q14 8 10 30" stroke="#c79b3e" fill="none"/><circle cx="86" cy="86" r="5" fill="#f4f0e8" stroke="#d8cfbf"/>
 </svg>`;
-const pic=(x,o=FORMATOS[0])=>`<img src="img/${o.pre}-${x.k}.jpg?v=2" alt="${esc(o.curto)} ${esc(x.n)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.f))" data-f='${bottle(x.c).replace(/'/g,'&#39;')}'>`;
+const pic=(x,o=FORMATOS[0])=>`<img src="img/${o.pre}-${x.k}.jpg?v=3" alt="${esc(o.curto)} ${esc(x.n)}" loading="lazy" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.f))" data-f='${bottle(x.c).replace(/'/g,'&#39;')}'>`;
 const meter=n=>`<span class="meter" title="Intensidade ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}<span>&nbsp;${['','bem suave','suave','média','marcante','intensa'][n]}</span></span>`;
 
 // filters
